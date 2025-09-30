@@ -1,0 +1,12 @@
+@page
+@model IndexModel
+@using System.IO
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    ViewData["Title"] = "TalentHub";
+    var bodyPath = System.IO.Path.Combine(Env.WebRootPath, "static", "body.html");
+    string bodyHtml = System.IO.File.Exists(bodyPath)
+        ? System.IO.File.ReadAllText(bodyPath)
+        : "<main><div class=\"container\"><h1>TalentHub</h1><p>Body content missing.</p></div></main>";
+}
+@Html.Raw(bodyHtml)
